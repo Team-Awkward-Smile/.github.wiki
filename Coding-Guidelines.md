@@ -1,4 +1,3 @@
-# Coding Guidelines
 Every project created by the team must follow these guidelines to improve consistency and efficiency. Besides the conventions defined here for writing code, the following also applies:
 
 * **IDE**: Visual Studio 2022
