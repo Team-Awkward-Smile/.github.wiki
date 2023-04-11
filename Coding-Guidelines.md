@@ -5,10 +5,10 @@ Every project created by the team must follow these guidelines to improve consis
 * **Language**: C#
 
 
-## General Coding Conventions
+# General Coding Conventions
 For the most part, the [default C# conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions) must be used. Everything related to the code, such as the names of classes, variables, interfaces, etc., must follow the C# standard. Everything related to Godot itself, like folders names and structures for instance, must follow [Godot Best Practices](https://docs.godotengine.org/en/stable/tutorials/best_practices/index.html).
 
-## Variable Typing
+# Variable Typing
 Whenever possible, opt to use the `var` keyword. While it doesn't save much space when used with primitive types, it can make the code a lot cleaner when used with custom classes, or types with generic arguments. It also makes every variable declaration start with the same "prefix", making it easier to identify. For example, instead of writing:
 
 ``` c#
@@ -27,7 +27,7 @@ var myDictionary = new Dictionary<int, string>();
 var myClass = new MyCustomClass();
 ```
 
-## New Lines
+# New Lines
 To improve readability, the code should be split in smaller blocks, and empty lines should be used to separate those blocks. Those blocks are not entirely defined, but can be, for example: variable declaration, method call, return, etc.
 
 Instead of writing:
@@ -132,7 +132,7 @@ private void AnotherMethod()
 }
 ```
 
-## Variables and Their Names
+# Variables and Their Names
 Variables must be declared whenever the return value of a method is used more than once in the same method, or is used multiple times in the same class. Variables' names must be descriptive enough to show what that variable is used for, but you don't need to explain in details what a variable is for using it's name alone. There's not a set rule for this, but avoid having gigantic names, or names with a bunch of simplifications. Common simplifications are fine, like "obj" instead of "object", but even then consider using the full name. Variables with a name consisting of a single letter must only be used in loops.
 
 ``` c#
