@@ -157,3 +157,8 @@ public void Start() // Good
    var flipV = background.FlipV;
 }
 ```
+
+# Comments
+Comments can be used when part of the code does not seem intuitive enough to be understood just by variables' and methods' names. Comments must be places above the code it's explaining, in it's own line. If the explanations gets too big, you can use a `/* */` block comment instead. Avoid making unnecessary comments when the code is self-explanatory. If you make changes to the code, remove the old code instead of just commenting it out. This can be done while prototyping or testing changes, but commented code must not be committed to the main branch.
+
+Every method must have an XML summary above it. This can be done easily with Visual Studio by typing `///` above a method. The summary must contain what the method does, as well as descriptions of each parameter (if any), and return (if any). Doing this will allow Visual Studio to create a little popup when hovering over the method's name from anywhere in the code, improving readability and reducing the amount of comments needed to explain why the method is being called.
