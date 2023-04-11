@@ -1,0 +1,20 @@
+These rules serve to maintain the project's organization while it grows and new assets are added.
+
+# Script Placement
+Instead of creating a "Scripts" folder and dumping every single script of the project inside of it, scripts must be placed with the Actor that uses them. If a script is used to move the main character, it should be on the same folder as the main character actor, alongside all the other scripts used by the main character. If a script does not belong to an actor (singletons, or enums, for example), they should be placed in a separate folder.
+
+# Accessing other Nodes
+To avoid creating a strongly coupled project, some considerations must be taken when a script interacts with other nodes. A strongly coupled project may seem easier to develop at first, but may become cumbersome to update as time goes on, and any changes to a previously implemented feature may have unforeseen consequences, since the update will affect everything related to that feature. To avoid those cases, keep in mind:
+
+* A node should only have access to it's children and to global nodes. Keeping access modifiers to the bare minimum will avoid cases where a bunch of different parts of the code access the same object
+* An event system must be used to facilitate communications between different nodes. Instead of having a node directly access another one to call methods or read/write properties, an Event must be triggered by one of the nodes and received by the other one. Doing this will guarantee the triggering node does not rely on every single node with access to said event, and new nodes can be created freely to react to the event. Adding/removing nodes from the scene will not break how the triggering node works, since all it does is trigger an event, and each individual node is responsible for reacting to it.
+* Thinking about access modifiers again, each node must only have access to resources that are absolutely necessary for it to work. The main character doesn't need to have access to the GUI, and moving platforms don't need to have access to collectibles. If you find yourself in a situation where a node must access something from a node completely unrelated to it, maybe it's better to rethink the solution to the problem and try to come up with something different (always using events when a communication must happen, of course)
+
+# Scene Layout
+Avoid cluttering the scenes with resources unrelated to it. The GUI must be it's own scene, and if more than one style of it exists (for example, a layout for the main game, another one for the map screen, and a third for the shop menu) each layout must be it's own scene. Actors with a bunch of children and scripts that are used constantly must be turned into scenes to be reused (like characters, enemies, collectibles, etc). Every scene needed by the game should be instantiated by code at runtime, to facilitate the creation of new scenes and reduce cluttering.
+
+# Quirks
+While Godot is an excellent engine, you must always remember some quirks to avoid problems:
+
+* **The Garbage Collection is not ideal**: While the GC works well most of the time, it does not free the memory used by a node created by code and not added to the Scene Tree. For example, if you were to write `var t = new Timer()`, but do not add it to the Scene Tree, some memory would be used when allocating the variable, but the GC would be unable to free it after use, causing a memory leak. To avoid such cases, always add the instantiated Node to the Scene Tree (calling the `AddChild()` method from another Node), or manually free the Node after using it (with `QueueFree()`)
+* **Unique Resources can bloat a scene**: Anytime you want to edit a Resource from a Node (like the LabelResource from a Label), avoid clicking the "Make Unique" button. Instead, that Resource must be saved as a new file to be reused when needed. The reason to to this is because when a scene is saved as a `.tscn` file, all of its content will be saved in a text format, but Unique resources are saved as binaries using a Base64 string. This can make a 500 KB `.scn` binary scene become a 150 MB `.tscn` text scene
