@@ -9,6 +9,8 @@ It's possible to hide some of those shortcuts to reduce the clutter on screen. B
 
 **Warning**: Do NOT disable the Script Editor feature if you're a programmer, even when working with C#. Doing so will block Godot from opening any scripts
 
+If instead of manually adjusting each setting you prefer to use predefined ones, click the `Import` button and go to the `.profiles` folder. The profiles created for the current project are saved there, and you can select the one that matches what you want to do with Godot.
+
 ## Setting Up an External Editor
 To make Godot automatically open an external text editor instead of it's built-in one, to the following:
 
